@@ -1,0 +1,20 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+feature kern {
+  pos A V -58;
+  pos V A -58;
+  pos T o -52;
+  pos T y -44;
+  pos T a -48;
+  pos T e -52;
+  pos W a -33;
+  pos W o -30;
+  pos Y o -67;
+  pos Y a -67;
+  pos P y -25;
+  pos S w -14;
+  pos f t -14;
+  pos L T -50;
+  pos r y -10;
+  pos o v -12;
+} kern;
