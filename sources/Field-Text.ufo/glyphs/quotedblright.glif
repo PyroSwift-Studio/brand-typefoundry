@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quotedblright" format="2">
+  <advance width="410"/>
+  <unicode hex="201D"/>
+  <outline>
+    <contour>
+      <point x="77.0" y="526.0" type="curve"/>
+      <point x="60.0" y="575.0" type="line"/>
+      <point x="104.0" y="590.0"/>
+      <point x="119.0" y="618.0"/>
+      <point x="119.0" y="642.0" type="curve"/>
+      <point x="77.0" y="642.0" type="line"/>
+      <point x="77.0" y="742.0" type="line"/>
+      <point x="176.0" y="742.0" type="line"/>
+      <point x="176.0" y="655.0" type="line" smooth="yes"/>
+      <point x="176.0" y="584.0"/>
+      <point x="139.0" y="543.0"/>
+    </contour>
+    <contour>
+      <point x="247.0" y="526.0" type="curve"/>
+      <point x="230.0" y="575.0" type="line"/>
+      <point x="274.0" y="590.0"/>
+      <point x="289.0" y="618.0"/>
+      <point x="289.0" y="642.0" type="curve"/>
+      <point x="247.0" y="642.0" type="line"/>
+      <point x="247.0" y="742.0" type="line"/>
+      <point x="346.0" y="742.0" type="line"/>
+      <point x="346.0" y="655.0" type="line" smooth="yes"/>
+      <point x="346.0" y="584.0"/>
+      <point x="309.0" y="543.0"/>
+    </contour>
+  </outline>
+</glyph>
