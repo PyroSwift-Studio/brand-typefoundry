@@ -1,0 +1,9 @@
+PASS actual owner bundle with optimizations enabled
+PASS rejected: ZIP receipt differs from trusted repository receipt
+PASS rejected: Artifact does not match trusted receipt
+PASS rejected: Unexpected or missing ZIP path
+PASS rejected: Unexpected or missing ZIP path
+PASS rejected: Unexpected or missing ZIP path
+PASS rejected: Duplicate ZIP member
+PASS rejected: Source revision must match
+PASS rejected: altered source content with the frozen label
