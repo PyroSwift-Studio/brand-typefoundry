@@ -1,0 +1,8 @@
+CoreText 16pt: 38 UTF-16 units, 1 native run(s), width 286.592, ascent 12.800, descent 3.520
+CoreText 16pt: 39 UTF-16 units, 1 native run(s), width 311.760, ascent 12.800, descent 3.520
+CoreText 16pt: 113 UTF-16 units, 1 native run(s), width 1020.192, ascent 12.800, descent 3.520
+Process-local native registration and 113/113 required glyph mappings PASS: PyroSwiftFoldDisplay-Regular
+CoreText 16pt: 38 UTF-16 units, 1 native run(s), width 272.096, ascent 12.800, descent 3.840
+CoreText 16pt: 39 UTF-16 units, 1 native run(s), width 292.736, ascent 12.800, descent 3.840
+CoreText 16pt: 113 UTF-16 units, 1 native run(s), width 964.880, ascent 12.800, descent 3.840
+Process-local native registration and 113/113 required glyph mappings PASS: PyroSwiftFieldText-Regular
