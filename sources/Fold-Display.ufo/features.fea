@@ -1,0 +1,13 @@
+feature kern {
+    pos Y o -72;
+    pos Y a -72;
+    pos Y e -69;
+    pos W a -43;
+    pos W o -40;
+    pos P y -24;
+    pos P a -42;
+    pos R y -24;
+    pos o y -14;
+    pos S y -12;
+    pos r t -12;
+} kern;

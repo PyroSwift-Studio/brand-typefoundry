@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>public.glyphOrder</key>
+	<array>
+		<string>.notdef</string>
+		<string>space</string>
+		<string>H</string>
+		<string>O</string>
+		<string>n</string>
+		<string>o</string>
+		<string>a</string>
+		<string>e</string>
+		<string>s</string>
+		<string>g</string>
+		<string>r</string>
+		<string>t</string>
+		<string>P</string>
+		<string>R</string>
+		<string>S</string>
+		<string>W</string>
+		<string>Y</string>
+		<string>y</string>
+		<string>zero</string>
+		<string>one</string>
+		<string>I</string>
+		<string>l</string>
+		<string>period</string>
+		<string>comma</string>
+		<string>colon</string>
+		<string>semicolon</string>
+		<string>exclam</string>
+		<string>question</string>
+		<string>hyphen</string>
+		<string>quotesingle</string>
+	</array>
+</dict>
+</plist>

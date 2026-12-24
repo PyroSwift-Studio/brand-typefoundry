@@ -23,3 +23,9 @@ Direct HarfBuzz CLI loading of WOFF2 failed; FreeType rendered WOFF2 directly.
 Pillow's optional HarfBuzz feature is unavailable in the pinned wheel.
 No native CoreText, Font Bakery, browser, print or other-device certification;
 no kerning or complete repertoire exists at this tracer stage.
+
+These hashes record the original T01 builder. T03 explicitly sets the OS/2
+Regular bit for every cut; after that metadata-only change the tracer TTF
+is `da57a0d9b3feefa1484f83683c9265a7686f7950dbd92f9a51e45257a382c5c3`
+and WOFF2 is `6eb29f5734ec0009e521d26ef9a7a7708f98340a7a572cfc54c8dd6d57cf4761`.
+The tracer outline source and raster are unchanged.

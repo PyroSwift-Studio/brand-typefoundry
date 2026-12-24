@@ -59,7 +59,7 @@ def build(source, out):
         })
         fb.setupOS2(sTypoAscender=info.ascender, sTypoDescender=info.descender,
                     usWinAscent=info.ascender, usWinDescent=-info.descender,
-                    sTypoLineGap=0, sCapHeight=info.capHeight, sxHeight=info.xHeight)
+                    sTypoLineGap=0, fsSelection=0x40, sCapHeight=info.capHeight, sxHeight=info.xHeight)
         fb.setupPost(keepGlyphNames=True)
         features = ufo.readFeatures()
         if features.strip():
