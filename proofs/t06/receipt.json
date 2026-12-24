@@ -1,0 +1,27 @@
+{
+  "source_revision": "1cd55e9f68ad80071ba5cb3b01cf36dee1ea47e4",
+  "cuts": {
+    "fold": {
+      "ufo_sha256": "ea7eda8d8e59e42a254d1d7a2f7cbfa97f171139a41bb7a0c4d063b56739057b",
+      "ttf": {
+        "sha256": "1882f8d769e0cdf33503752556d0826ed8a99a254e7ef617bb5e70734a36b2a9",
+        "bytes": 10208
+      },
+      "woff2": {
+        "sha256": "e5a3f54beb5b932e1f2e4808c2d764016a2f94fef37c30025c54dd841dfc0e64",
+        "bytes": 5108
+      }
+    },
+    "field": {
+      "ufo_sha256": "015296031ad2d1e50e3d307a0adfb700ff53ff8a160c6c2fa86103e988660833",
+      "ttf": {
+        "sha256": "92b79d83793dfbf9a078b69b4caa6bec9490eeda1cafabd679f0623198021f0e",
+        "bytes": 10700
+      },
+      "woff2": {
+        "sha256": "daf50f2acdb80a68352bcb9c489c438a27886cb837987535d25b5e1f289188ac",
+        "bytes": 5224
+      }
+    }
+  }
+}
