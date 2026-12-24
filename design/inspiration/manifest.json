@@ -1,0 +1,64 @@
+{
+  "status": "Original AI-generated raster sketches; not font renders, glyph sources, measurement proof or license clearance.",
+  "public_identity_reference": {
+    "repository": "https://github.com/PyroSwift-Studio/brand-visual-identity",
+    "revision": "7ca10e4f72a7010f1fce5782067fd8bbdaa8878e",
+    "reference": "Published Swift concept and specification. Final generated plates use textual conceptual descriptions; the reference-image lane did not produce output."
+  },
+  "plates": [
+    {
+      "asset": "plates/01-fold.jpg",
+      "direction": "01 / FOLD",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "35c53cc336a1eb269d8d8581d6777363d3d0f9ae7c0d1fa38267fa57acecb661",
+      "prompt": "Original monochrome Latin typeface design proof for PyroSwift Studio, a design / technology / gaming studio whose abstract DNA is thermal precision and a sharply folded aerodynamic swift. A serious contemporary type-foundry studio working proof, not a logo poster. Black flat letterforms on warm white, no color gradients, 3D, flames, ornaments, outlines, shadows, birds, existing font names, known trademarks, textures, esports or sci-fi cliché. Orthogonal baseline, consistent cap height, clear counters, coherent strokes. Typeset these exact specimens: H O N S P R Y W; n o a e s g r t y; I l 1 O 0; 0123456789; PyroSwift Studio; Form. Systems. Worlds. Keep spelling correct with no duplicate labels or gibberish. Group rows clearly, include a large enlarged terminal or join, and a calm real specimen headline. No mockups. Landscape 16:9. Direction 01 FOLD: slightly extended orthogonal grotesk display, broad stable vertical stems, selected asymmetric 25-degree cut only at one or two P/R/t/y joins, maintain complete round O. Subtle forward energy, never slant the whole alphabet. Design precision and generous quiet space."
+    },
+    {
+      "asset": "plates/02-aperture.jpg",
+      "direction": "02 / APERTURE",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "d2a1f0d265ebe26341d4f69653552c37e3d37bb7375ea9b2b6eddd47aefdb105",
+      "prompt": "Original monochrome Latin typeface design proof for PyroSwift Studio, a design / technology / gaming studio whose abstract DNA is thermal precision and a sharply folded aerodynamic swift. A serious contemporary type-foundry studio working proof, not a logo poster. Black flat letterforms on warm white, no color gradients, 3D, flames, ornaments, outlines, shadows, birds, existing font names, known trademarks, textures, esports or sci-fi cliché. Orthogonal baseline, consistent cap height, clear counters, coherent strokes. Typeset these exact specimens: H O N S P R Y W; n o a e s g r t y; I l 1 O 0; 0123456789; PyroSwift Studio; Form. Systems. Worlds. Keep spelling correct with no duplicate labels or gibberish. Group rows clearly, include a large enlarged terminal or join, and a calm real specimen headline. No mockups. Landscape 16:9. Direction 02 APERTURE: original humanist grotesk with open lowercase e/c/s curves, distinct double-storey a and g, restrained terminal detail; feel approachable and useful, medium width, higher x-height. Let negative space define the identity."
+    },
+    {
+      "asset": "plates/03-tension.jpg",
+      "direction": "03 / TENSION",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "ffb3d0a6ddb66d5546a6cc847c63d54f5c00e937738c4557c31c7d24c84b2be8",
+      "prompt": "Original monochrome Latin typeface design proof for PyroSwift Studio, a design / technology / gaming studio whose abstract DNA is thermal precision and a sharply folded aerodynamic swift. A serious contemporary type-foundry studio working proof, not a logo poster. Black flat letterforms on warm white, no color gradients, 3D, flames, ornaments, outlines, shadows, birds, existing font names, known trademarks, textures, esports or sci-fi cliché. Orthogonal baseline, consistent cap height, clear counters, coherent strokes. Typeset these exact specimens: H O N S P R Y W; n o a e s g r t y; I l 1 O 0; 0123456789; PyroSwift Studio; Form. Systems. Worlds. Keep spelling correct with no duplicate labels or gibberish. Group rows clearly, include a large enlarged terminal or join, and a calm real specimen headline. No mockups. Landscape 16:9. Direction 03 TENSION: low-center wide display rhythm, squared-oval loops with soft outer curves against crisp restrained inside corners, precision-machined join logic, strong R leg and y terminal, not every glyph cut. No stencil gaps. Sophisticated editorial and game-title energy."
+    },
+    {
+      "asset": "plates/04-quiet-systems.jpg",
+      "direction": "04 / QUIET SYSTEMS",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "c9c30e93bc2acd99958058f2541f7a8a646fa5ed772e5a01a7a05fb43a8e547e",
+      "prompt": "Original monochrome Latin typeface design proof for PyroSwift Studio, a design / technology / gaming studio whose abstract DNA is thermal precision and a sharply folded aerodynamic swift. A serious contemporary type-foundry studio working proof, not a logo poster. Black flat letterforms on warm white, no color gradients, 3D, flames, ornaments, outlines, shadows, birds, existing font names, known trademarks, textures, esports or sci-fi cliché. Orthogonal baseline, consistent cap height, clear counters, coherent strokes. Typeset these exact specimens: H O N S P R Y W; n o a e s g r t y; I l 1 O 0; 0123456789; PyroSwift Studio; Form. Systems. Worlds. Keep spelling correct with no duplicate labels or gibberish. Group rows clearly, include a large enlarged terminal or join, and a calm real specimen headline. No mockups. Landscape 16:9. Direction 04 QUIET SYSTEMS: compact neutral human-centered technical grotesk, clear I/l/1 and O/0, higher x-height, balanced counters, restrained slight diagonal terminal on selective letters; broad readability hierarchy with understated originality."
+    },
+    {
+      "asset": "plates/05-fold-control.jpg",
+      "direction": "05 / FOLD CONTROL",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "76bf7fb894442596ceac3912299a7289e2162b91d37d89f26f67842e8cea4204",
+      "prompt": "Design a new original Latin display typeface direction study for PyroSwift Studio FOLD DISPLAY. Conceptually reference a folded aerodynamic swift junction in the studio identity; do not show or redraw the bird, do not literally put a wing in a letter. This is a type designer's black-ink working proof, not marketing or a final font. Keep the core alphabet calm and geometrically stable, subtly expanded, medium regular weight, low visual center and ample white counters; broad H, rounded O with continuous outline, steady n, honest double-storey a and readable e. The signature is ONE carefully tuned diagonal plane visible in the R-leg junction, y-terminal and t top only, a single nominal 25-degree vocabulary, never cut every terminal or produce broken stencil joins. Large control-glyph row H O n o a e R y t with consistent baseline, cap and x-height; enlarged R junction and y heel in a separate second row; one realistic editorial headline: Precision in motion. Small lower row: PyroSwift Studio / Form. Systems. Worlds. No other text beyond what is required, discourage fictitious measurements or diagrams. Neutral cream white paper with black flat forms, fine gray rules, generous margin and studio specimen hierarchy. No gradients, no flame motifs, no birds, no 3D, no neon, no esports. Independent original shapes, no resemblance to or copying any named existing font. 16:9 landscape."
+    },
+    {
+      "asset": "plates/06-field-companion.jpg",
+      "direction": "06 / FIELD COMPANION",
+      "kind": "Generated raster inspiration",
+      "width": 1376,
+      "height": 768,
+      "sha256": "c5c59e8cb29cecd9263ac1c8293df0987c9889bf2e7eeb474f7732b693ca10d8",
+      "prompt": "Create a deliberately distinct original Latin text-type optical study for PyroSwift Studio FIELD TEXT. The abstract studio swift logo concept is inspiration only: its discipline, internal negative space and efficient form, not a shape to trace or display. This is the companion to a slightly expanded signature display family, independently drawn for 12–18px technical UI, publishing and game menus. Black type specimen on warm white, generous x-height, moderately open c/e/s apertures, generous even word spacing, balanced counters, conventional double-storey a and g, readable hooked l, I with bars, 1 with angled flag and base, oval O and distinct 0. Quieter terminals than a headline face; no decorative cuts on small letters. Use a large control row: H O n o a e s g r t I l 1 0. Then three true-to-role design text blocks at visually small/medium/large scale in the board: Build completed. / 12 modules compiled in 0.84 s. / Review changes before publishing. Use enough margin and open leading to judge text texture; no false pixel-size labels, no claims that the image is an actual font. One enlarged counter/aperture study. The first impression is calm readable contemporary grotesk, narrow enough in technical panels; never resemble a stencil or sci-fi type. Monochrome flat paper specimen, no effects, no logos, no birds, no fake extra text, no thick borders. Original forms, do not copy any existing font. 16:9 landscape."
+    }
+  ]
+}
