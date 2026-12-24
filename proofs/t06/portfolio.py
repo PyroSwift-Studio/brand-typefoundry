@@ -1,14 +1,13 @@
 """Build accessible offline specimen and raster-only proof PDF from exact final fonts."""
 import argparse
 import base64
-import hashlib
 import html
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
+from artifact_receipt import ROOT, CUTS, SOURCE_REVISION, trusted_receipt, check_source, check_artifact, require
 
-ROOT = Path(__file__).resolve().parents[2]
 INK = "#171817"
 PAPER = "#f8f7f3"
 GRAY = "#595a55"
@@ -17,11 +16,6 @@ W, H = 1500, 2121
 M = 106
 EXTRA = "\u00a0£¥°·×÷–—‘’“”•…€−→"
 ASCII = ''.join(chr(i) for i in range(32, 127))
-NAMES = ["PyroSwiftFoldDisplay-Regular", "PyroSwiftFieldText-Regular"]
-EXPECTED = [
-    ["1882f8d769e0cdf33503752556d0826ed8a99a254e7ef617bb5e70734a36b2a9","e5a3f54beb5b932e1f2e4808c2d764016a2f94fef37c30025c54dd841dfc0e64"],
-    ["92b79d83793dfbf9a078b69b4caa6bec9490eeda1cafabd679f0623198021f0e","daf50f2acdb80a68352bcb9c489c438a27886cb837987535d25b5e1f289188ac"],
-]
 TITLES = [
     ("Precision in motion.", "The two experimental cuts. Display identity and quiet technical clarity."),
     ("Structural rhythm", "An actual Fold H and O with metric rules; independent optical values for both cuts."),
@@ -34,13 +28,6 @@ TITLES = [
     ("Direction archive", "Six non-font inspiration concepts with selection notes; not final glyph evidence."),
     ("Evidence and decision", "Source and artifact receipts, limitations, and a blank five-reader protocol."),
 ]
-
-def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
-
-def source_hash(path):
-    return hashlib.sha256(b''.join(str(p.relative_to(path)).encode()+b'\0'+bytes.fromhex(sha(p))
-        for p in sorted(path.rglob('*')) if p.is_file())).hexdigest()
 
 def data(p, mime):
     return 'data:'+mime+';base64,'+base64.b64encode(p.read_bytes()).decode()
@@ -305,13 +292,15 @@ def markup(pages, root, receipt, private=False, fonts=None):
     mag='data:image/png;base64,'+base64.b64encode(buf.getvalue()).decode()
     magnifier=f'<figure><figcaption>Separate 2x pixel magnifier / 12px 1x crop, nearest-neighbor enlargement (not the 2x raster)</figcaption><img src="{mag}" alt="Enlarged 12px raster control; Field on left and Inter on right"></figure>'
 
+    display_uri=data(root/'proofs/t06/display-control.png','image/png')
+    display_control=f'<figure><figcaption>Fold / current Space Grotesk static Regular; same copy, 24/48/96px, 1x. FreeType BASIC, no GPOS. Original raster, not a measured recognition win.</figcaption><a href="{display_uri}" download="display-control.png"><img src="{display_uri}" width="2200" height="1000" alt="Fold and Space Grotesk identical display headline and ambiguous glyphs at three nominal sizes"></a></figure>'
     comparator=''
     for density in (1,2):
         path=root/"proofs/t05"/f"comparison-{density}x.png"
         uri=data(path,"image/png")
         comparator+=f'<figure><figcaption>{density}x original PNG; selection opens at intrinsic resolution.</figcaption><a href="{uri}" download="{path.name}"><img src="{uri}" width="{1020*density}" height="{1263*density}" style="max-width:1020px" alt="Field and Inter identical-copy raster comparison at {density}x"></a></figure>'
     return f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><title>PyroSwift Typefoundry | Working specimen</title><style>{style}
-:root{{color:#191a18;background:#f8f7f3;font:16px/1.55 system-ui,sans-serif}} *{{box-sizing:border-box}}body{{margin:0}} header,main,footer{{max-width:1060px;margin:auto;padding:24px}}header{{border-bottom:1px solid #c9c7c0}}h1{{font-size:clamp(28px,5vw,60px);font-weight:500;letter-spacing:-.035em;margin:8px 0}}nav a{{display:inline-block;margin-right:14px;color:#3b3b37}}.caption{{margin:55px 0 16px;display:grid;grid-template-columns:78px 1fr;gap:4px 10px;border-top:1px solid #c9c7c0;padding-top:15px}}.caption h2,.caption p{{margin:0}}.caption p{{grid-column:2}}img{{width:100%;height:auto;display:block}}section>img{{border:1px solid #cfcdc4}}figure{{margin:20px 0}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}}table{{border-collapse:collapse;width:100%;font-size:clamp(10px,1.7vw,14px)}}th,td{{border-bottom:1px solid #c9c7c0;padding:5px;text-align:left}}summary{{cursor:pointer;margin:24px 0}}.live{{background:white;padding:25px;margin:20px 0;border:1px solid #c9c7c0}}.live h2{{font:400 clamp(28px,7vw,88px)/1.12 Fold, sans-serif;margin:28px 0}}.field{{font:400 18px/1.6 Field,sans-serif}}.fold-ladder{{font-family:Fold,sans-serif;line-height:1.1;margin:10px 0;overflow-wrap:anywhere}}.size-label{{font-size:12px;color:#595a55}}@media(max-width:480px){{header,main,footer{{padding:14px}}.caption{{grid-template-columns:56px 1fr}}}}@media print{{nav{{display:none}}section{{break-inside:avoid}}}}</style><header><p>WORKING SPECIMEN / EXPERIMENTAL</p><h1>PyroSwift Typefoundry</h1><p>Shape before style. Two original Regular cuts, no production identity change. {"Private owner review; do not redistribute." if private else "Public proof pixels only; no font binaries."}</p><nav aria-label="Specimen contents">{''.join(f'<a href="#p{i}">{i:02d}</a>' for i in range(1,11))}</nav></header><main>{special}{''.join(items)}<section><h2>Exact comparison pixels</h2><p>Download the original raster at its intrinsic resolution; the preview scales to viewport width. Field and Inter use identical copy and nominal sizes. FreeType BASIC (no GPOS), separate HarfBuzz checks. No readability winner is claimed.</p>{comparator}{magnifier}{measurement_table}</section><section><h2>Exact repertoire strips</h2><p>ASCII 32-126 and the explicitly supported extras: NBSP, £ ¥ ° · × ÷ – — ‘ ’ “ ” • … € − →. Download images for exact pixels; no external fallback is included.</p>{strip_gallery}</section><section><h2>Asset receipt</h2><pre>{receipts}</pre></section></main><footer>GO for owner experiment review. NO-GO for production adoption and public font redistribution.</footer></html>'''
+:root{{color:#191a18;background:#f8f7f3;font:16px/1.55 system-ui,sans-serif}} *{{box-sizing:border-box}}body{{margin:0}} header,main,footer{{max-width:1060px;margin:auto;padding:24px}}header{{border-bottom:1px solid #c9c7c0}}h1{{font-size:clamp(28px,5vw,60px);font-weight:500;letter-spacing:-.035em;margin:8px 0}}nav a{{display:inline-block;margin-right:14px;color:#3b3b37}}.caption{{margin:55px 0 16px;display:grid;grid-template-columns:78px 1fr;gap:4px 10px;border-top:1px solid #c9c7c0;padding-top:15px}}.caption h2,.caption p{{margin:0}}.caption p{{grid-column:2}}img{{width:100%;height:auto;display:block}}section>img{{border:1px solid #cfcdc4}}figure{{margin:20px 0}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}}table{{border-collapse:collapse;width:100%;font-size:clamp(10px,1.7vw,14px)}}th,td{{border-bottom:1px solid #c9c7c0;padding:5px;text-align:left}}summary{{cursor:pointer;margin:24px 0}}.live{{background:white;padding:25px;margin:20px 0;border:1px solid #c9c7c0}}.live h2{{font:400 clamp(28px,7vw,88px)/1.12 Fold, sans-serif;margin:28px 0}}.field{{font:400 18px/1.6 Field,sans-serif}}.fold-ladder{{font-family:Fold,sans-serif;line-height:1.1;margin:10px 0;overflow-wrap:anywhere}}.size-label{{font-size:12px;color:#595a55}}@media(max-width:480px){{header,main,footer{{padding:14px}}.caption{{grid-template-columns:56px 1fr}}}}@media print{{nav{{display:none}}section{{break-inside:avoid}}}}</style><header><p>WORKING SPECIMEN / EXPERIMENTAL</p><h1>PyroSwift Typefoundry</h1><p>Shape before style. Two original Regular cuts, no production identity change. {"Private owner review; do not redistribute." if private else "Public proof pixels only; no font binaries."}</p><nav aria-label="Specimen contents">{''.join(f'<a href="#p{i}">{i:02d}</a>' for i in range(1,11))}</nav></header><main>{special}{''.join(items)}<section><h2>Display control</h2>{display_control}</section><section><h2>Exact comparison pixels</h2><p>Download the original raster at its intrinsic resolution; the preview scales to viewport width. Field and Inter use identical copy and nominal sizes. FreeType BASIC (no GPOS), separate HarfBuzz checks. No readability winner is claimed.</p>{comparator}{magnifier}{measurement_table}</section><section><h2>Exact repertoire strips</h2><p>ASCII 32-126 and the explicitly supported extras: NBSP, £ ¥ ° · × ÷ – — ‘ ’ “ ” • … € − →. Download images for exact pixels; no external fallback is included.</p>{strip_gallery}</section><section><h2>Asset receipt</h2><pre>{receipts}</pre></section></main><footer>GO for owner experiment review. NO-GO for production adoption and public font redistribution.</footer></html>'''
 
 if __name__=="__main__":
     a=argparse.ArgumentParser()
@@ -320,19 +309,17 @@ if __name__=="__main__":
     a.add_argument("--source-revision",required=True)
     a.add_argument("--private",action="store_true",help="emit owner-only HTML containing only experimental WOFF2 files")
     args=a.parse_args()
-    out=args.out; out.mkdir(parents=True,exist_ok=True)
-    receipt={"source_revision":args.source_revision,"cuts":{}}
+    require(args.source_revision == SOURCE_REVISION, "Source revision must match the frozen font-source stack")
+    receipt=trusted_receipt()
     ttfs=[]; woffs=[]
-    for i,cut in enumerate(("fold","field")):
-        folder=args.build/cut; files=[folder/(NAMES[i]+"."+fmt) for fmt in ("ttf","woff2")]
-        source=ROOT/"sources"/("Fold-Display.ufo" if i==0 else "Field-Text.ufo")
-        record={"ufo_sha256":source_hash(source)}
-        for j,file in enumerate(files):
-            value=sha(file)
-            if value!=EXPECTED[i][j]: raise ValueError("Not the exact reviewed artifact: "+str(file))
-            record[file.suffix[1:]]={"sha256":value,"bytes":file.stat().st_size}
-        receipt["cuts"][cut]=record
+    for cut,(source, stem, _, _) in CUTS.items():
+        check_source(cut, ROOT/"sources"/source, receipt)
+        folder=args.build/cut
+        files=[folder/(stem+"."+fmt) for fmt in ("ttf","woff2")]
+        for fmt,file in zip(("ttf","woff2"),files):
+            check_artifact(cut, fmt, file.read_bytes(), receipt)
         ttfs.append(files[0]); woffs.append(files[1])
+    out=args.out; out.mkdir(parents=True,exist_ok=True)
     (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     p=Portfolio(ttfs,out/"pages")
     p.render(receipt)
