@@ -1,8 +1,9 @@
 # PyroSwift Typefoundry — experimental
 
 An independent type design experiment. Fold Tracer proves the pipeline with
-four original glyphs. Fold Display now has an original editable control alphabet
-(not a release or a complete repertoire). See the [control decision](proofs/t03/README.md).
+four original glyphs. Fold Display 0.003 now covers the specified printable ASCII and 18 extra
+codepoints (not a production release). See the [historical control
+decision](proofs/t03/README.md) and [complete Fold proof](proofs/t04/README.md).
 
 ## Build and verify
 
@@ -10,7 +11,7 @@ four original glyphs. Fold Display now has an original editable control alphabet
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python build.py sources/Fold-Tracer.ufo --out build/tracer
-.venv/bin/python build.py sources/Fold-Display.ufo --out build/control
+.venv/bin/python build.py sources/Fold-Display.ufo --out build/fold
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
